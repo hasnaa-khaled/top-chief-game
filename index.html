@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOP CHIEF: The Culinary Showdown — Playable USP Micro-Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+    <div id="safe-frame-guide"></div>
+
+    <!-- ==================== TITLE SCREEN (3-PRESS RULE: 1 PRESS TO PLAY) ==================== -->
+    <section id="title-screen" class="overlay-screen">
+      <div id="title-bg"></div>
+
+      <div class="title-top-badge">
+        <span>CS-3110 USP PLAYABLE MICRO-PROTOTYPE</span>
+        <span>•</span>
+        <span>LEVEL 1: THE STREET STALL (stl01s01)</span>
+      </div>
+
+      <div class="title-hero">
+        <div class="title-brand">
+          <h1 class="title-logo">TOP <span>CHIEF</span></h1>
+          <div class="title-sub">The Culinary Showdown</div>
+          <p class="title-tagline">
+            <strong>Master the Reference. Conquer the Kitchen. Rule the Restaurant.</strong><br />
+            Beat Rushing Rex on the <strong>Master Cookbook Reference Judge (30 / 30 / 20 / 20)</strong> to claim Tonight's Featured Menu Slot and earn live diner tips!
+          </p>
+          <div class="usp-pill-row">
+            <span class="usp-pill"><strong>30%</strong> Ingredient Fidelity</span>
+            <span class="usp-pill"><strong>30%</strong> Temp Precision</span>
+            <span class="usp-pill"><strong>20%</strong> Plating Match</span>
+            <span class="usp-pill"><strong>20%</strong> Speed + Ghost Bonus</span>
+          </div>
+        </div>
+
+        <div class="title-menu">
+          <div class="menu-header">
+            <span>SELECT SHOWDOWN RECIPE</span>
+            <span style="font-family:var(--font-ui);font-size:12px;color:var(--cream-dim)">60–75s SLICE</span>
+          </div>
+
+          <div class="recipe-selector">
+            <button class="recipe-btn active" data-recipe="0">
+              <span class="r-name">Cairo Spicy Kofta</span>
+              <span class="r-meta">Onion • Beef • Chili</span>
+            </button>
+            <button class="recipe-btn" data-recipe="1">
+              <span class="r-name">Golden Shawarma</span>
+              <span class="r-meta">Tomato • Chicken • Garlic</span>
+            </button>
+          </div>
+
+          <button id="btn-start" class="tc-btn primary">
+            <span>START SHOWDOWN</span>
+            <small>ENTER • 1 PRESS</small>
+          </button>
+
+          <button id="btn-title-ref" class="tc-btn secondary">
+            <span>MASTER COOKBOOK RULES</span>
+            <small>30/30/20/20 WEIGHTS</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-strip">
+        <span class="ctrl-item"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+        <span class="ctrl-item"><kbd>Space</kbd> Dash Over Oil</span>
+        <span class="ctrl-item"><kbd>E</kbd> / Click: Grab, Chop / Hold Slam, Heat, <strong>Snatch Back vs. Sly</strong></span>
+        <span class="ctrl-item"><kbd>Shift</kbd> Ghost Ear</span>
+        <span class="ctrl-item"><kbd>Tab</kbd> Reference Card</span>
+        <span class="ctrl-item"><kbd>Q</kbd> Big Chef</span>
+        <span class="ctrl-item"><kbd>F1</kbd> Safe Frame</span>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE REFERENCE PLATING OVERLAY ==================== -->
+    <section id="plating-overlay" class="hidden">
+      <div class="plating-panel">
+        <h3>REFERENCE PLATING STATION (20% SCORE)</h3>
+        <p>Click inside each glowing <strong>Master Cookbook Target Ring</strong> in order to align your dish!</p>
+        <div class="plating-canvas-wrap">
+          <canvas id="plating-canvas" width="320" height="320"></canvas>
+          <div id="plating-sidebar" class="plating-sidebar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MASTER COOKBOOK REFERENCE CARD MODAL ==================== -->
+    <section id="reference-modal" class="modal-backdrop hidden">
+      <div class="cookbook-card">
+        <h2 id="ref-dish-title">Cairo Spicy Seared Kofta</h2>
+        <div id="ref-dish-sub" class="cookbook-subtitle">Tier 1 • Round 5 Showdown Dish</div>
+
+        <div class="weight-grid">
+          <div class="weight-box"><span class="w-pct">30%</span><span class="w-lbl">Ingredients</span></div>
+          <div class="weight-box"><span class="w-pct">30%</span><span class="w-lbl">Temp Sear</span></div>
+          <div class="weight-box"><span class="w-pct">20%</span><span class="w-lbl">Plating</span></div>
+          <div class="weight-box"><span class="w-pct">20%</span><span class="w-lbl">Speed</span></div>
+        </div>
+
+        <ul id="ref-steps-list" class="cookbook-steps"></ul>
+
+        <button id="btn-close-ref" class="tc-btn primary" style="width:100%">
+          <span>BACK TO KITCHEN</span>
+          <small>TAB / ESC</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAUSE MENU (ASSIGNMENT 4 PRIORITY ORDER) ==================== -->
+    <section id="pause-modal" class="modal-backdrop hidden">
+      <div class="pause-card">
+        <h2>PAUSED</h2>
+        <button id="btn-resume" class="tc-btn primary"><span>1. Resume</span><small>ESC</small></button>
+        <button id="btn-pause-ref" class="tc-btn secondary"><span>2. Reference Card</span><small>TAB</small></button>
+        <button id="btn-restart" class="tc-btn secondary"><span>3. Restart Round</span><small>RETRY</small></button>
+        <button id="btn-mute" class="tc-btn secondary"><span>Audio: On</span><small>SFX + JAZZ</small></button>
+        <button id="btn-safeframe" class="tc-btn secondary"><span>90% Safe Frame Overlay</span><small>F1</small></button>
+        <button id="btn-quit" class="tc-btn danger"><span>Quit to Title</span><small>MENU</small></button>
+      </div>
+    </section>
+
+    <!-- ==================== REFERENCE JUDGE & BATTLE-TO-MENU RESULTS SCREEN ==================== -->
+    <section id="results-screen" class="overlay-screen hidden">
+      <div class="results-header">
+        <h2 id="results-verdict" class="results-verdict">VICTORY! MENU SLOT UNLOCKED!</h2>
+        <p id="results-sub" class="results-sub"></p>
+      </div>
+
+      <div class="results-grid">
+        <div class="judge-panel">
+          <div class="panel-title">
+            <span>MASTER COOKBOOK REFERENCE JUDGE</span>
+            <span style="font-family:var(--font-ui);font-size:12px;color:var(--cream-dim)">30 / 30 / 20 / 20</span>
+          </div>
+          <div id="judge-breakdown"></div>
+        </div>
+
+        <div class="menu-payoff-panel">
+          <div class="panel-title">
+            <span>BATTLE-TO-MENU DINING PAYOFF</span>
+            <span style="font-family:var(--font-ui);font-size:12px;color:var(--gold)">LIVE DINERS</span>
+          </div>
+          <div id="menu-slot-card" class="menu-slot-card"></div>
+          <div id="diners-feed" class="diners-feed"></div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button id="btn-rematch" class="tc-btn primary"><span>PLAY AGAIN</span><small>REMATCH</small></button>
+        <button id="btn-next-recipe" class="tc-btn secondary"><span>TRY OTHER RECIPE</span><small>NEXT DISH</small></button>
+        <button id="btn-results-title" class="tc-btn secondary"><span>TITLE MENU</span><small>HOME</small></button>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
